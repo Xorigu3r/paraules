@@ -225,10 +225,11 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const quiet = () => {};
-const APP_VERSION = '1.2', APP_DATE = '2026-11-12';
+const APP_VERSION = '1.2.1', APP_DATE = '2026-12-08';
 const AI_NAMES = ['Montse', 'Jordi', 'Pere'];
 
-/* ---------- Idiomes (interfície en català i castellà) ---------- */
+/* ---------- Idiomes de la interfície: català (base), castellà, francès i anglès.
+   El diccionari de la partida (català o castellà) es tria a part. ---------- */
 const I18N = { es: {
   'Ampliar el tauler': 'Ampliar el tablero', 'Jugades': 'Jugadas', 'Regles': 'Reglas', 'Opcions': 'Opciones', 'Menú': 'Menú',
   'Barrejar': 'Mezclar', 'Pista': 'Pista', 'Canviar': 'Cambiar', 'Passar': 'Pasar', 'Recollir les fitxes': 'Recoger las fichas',
@@ -283,7 +284,129 @@ const I18N = { es: {
   'La sala s\'ha esborrat.': 'La sala se ha borrado.', "D'acord": 'De acuerdo',
   'Algú ha jugat abans que tu. Torna-ho a mirar.': 'Alguien ha jugado antes que tú. Vuelve a mirarlo.',
   'Cada jugador tira quan pot: la partida queda guardada a la sala.': 'Cada jugador juega cuando puede: la partida queda guardada en la sala.',
-  'amfitrió': 'anfitrión', 'IA': 'IA'
+  'amfitrió': 'anfitrión', 'IA': 'IA',
+  'L×2': 'L×2', 'L×3': 'L×3', 'P×2': 'P×2', 'P×3': 'P×3',
+  'Diccionari català': 'Diccionario catalán', 'Diccionari castellà': 'Diccionario castellano',
+  "Les llistes de paraules del joc s'han generat a partir d'aquests diccionaris.": 'Las listas de palabras del juego se han generado a partir de estos diccionarios.',
+  "No s'ha pogut carregar {0}": 'No se ha podido cargar {0}'
+}, fr: {
+  'Ampliar el tauler': 'Agrandir le plateau', 'Jugades': 'Coups', 'Regles': 'Règles', 'Opcions': 'Options', 'Menú': 'Menu',
+  'Barrejar': 'Mélanger', 'Pista': 'Indice', 'Canviar': 'Échanger', 'Passar': 'Passer', 'Recollir les fitxes': 'Reprendre les lettres',
+  'Jugar': 'Jouer', 'Tu': 'Vous', 'Bossa': 'Sac', 'fitxes': 'lettres',
+  'Continuar la partida': 'Reprendre la partie', 'Partida nova': 'Nouvelle partie', 'Partida online': 'Partie en ligne',
+  'Estadístiques': 'Statistiques', 'Tornar': 'Retour', 'Començar': 'Commencer', 'Tancar': 'Fermer', 'Continuar': 'Continuer',
+  'Diccionari': 'Dictionnaire', 'Jugadors': 'Joueurs', 'Nivell de la IA': "Niveau de l'IA", 'Fàcil': 'Facile', 'Normal': 'Normal', 'Difícil': 'Difficile',
+  'Català': 'Catalan', 'Castellà': 'Espagnol',
+  'Carregant el diccionari...': 'Chargement du dictionnaire...', "No s'ha pogut carregar el diccionari.": 'Impossible de charger le dictionnaire.',
+  'Et toca!': 'À vous !', 'Torn de {0}': 'Au tour de {0}', '{0} pensa...': '{0} réfléchit...',
+  'Posa fitxes al tauler': 'Posez des lettres sur le plateau', 'Toca una casella per posar-hi la fitxa': 'Touchez une case pour y poser la lettre',
+  "Les fitxes han d'anar en una sola fila o columna.": 'Les lettres doivent être sur une seule ligne ou colonne.',
+  'No hi pot haver forats entre les fitxes.': "Il ne peut pas y avoir de trou entre les lettres.",
+  'La primera paraula ha de passar pel centre ★.': 'Le premier mot doit passer par le centre ★.',
+  'La paraula ha de tocar alguna fitxa del tauler.': 'Le mot doit toucher une lettre déjà posée.',
+  "Les paraules han de tenir almenys 2 lletres.": 'Les mots doivent avoir au moins 2 lettres.',
+  'No és vàlida: {0}': 'Mot non valable : {0}', 'No són vàlides: {0}': 'Mots non valables : {0}',
+  'Tria la lletra de l\'escarràs': 'Choisissez la lettre du joker',
+  'Canviar fitxes': 'Échanger des lettres', 'Tria les fitxes que vols canviar.': 'Choisissez les lettres à échanger.',
+  'Ja no es poden canviar fitxes: a la bossa en queden menys de 7.': 'Échange impossible : il reste moins de 7 lettres dans le sac.',
+  'Vols passar el torn?': 'Voulez-vous passer votre tour ?', 'Sí, passar': 'Oui, passer', 'No': 'Non',
+  'passa': '(tour passé)', 'canvia {0} fitxes': '(échange de {0} lettres)', 'canvia 1 fitxa': "(échange d'une lettre)",
+  'Fi de la partida': 'Fin de la partie', 'Has guanyat!': 'Vous avez gagné !', 'Guanya {0}': '{0} gagne', 'Empat': 'Égalité',
+  'Fitxes que queden': 'Lettres restantes', 'Total': 'Total', 'Jugador': 'Joueur', 'Paraules': 'Mots', 'Punts': 'Points',
+  'Tornar al menú': 'Retour au menu', 'Abandonar la partida': 'Abandonner la partie', 'Segur que vols abandonar la partida?': 'Voulez-vous vraiment abandonner la partie ?',
+  'Encara no hi ha cap jugada.': "Aucun coup pour l'instant.",
+  'Partides jugades': 'Parties jouées', 'Guanyades': 'Gagnées', 'Millor puntuació': 'Meilleur score', 'Millor jugada': 'Meilleur coup',
+  'Mitjana de punts': 'Moyenne de points', 'Esborrar': 'Effacer', 'Esborrar les estadístiques?': 'Effacer les statistiques ?',
+  'Aspecte': 'Apparence', 'So': 'Son', 'Joc': 'Jeu', 'Quant a': 'À propos',
+  'Idioma': 'Langue', 'Automàtic': 'Automatique', 'Tapet': 'Tapis', 'Verd': 'Vert', 'Blau': 'Bleu', 'Vermell': 'Rouge', 'Fusta': 'Bois', 'Taula de fusta': 'Table en bois',
+  'Buscant la definició...': 'Recherche de la définition...', 'forma de': 'forme de', 'Mira-ho a': 'Voir sur',
+  'Definicions de {0} (CC BY-SA).': 'Définitions tirées du {0} (CC BY-SA).', 'Cal connexió a internet per veure la definició.': 'Une connexion Internet est nécessaire pour voir la définition.',
+  'No he trobat la definició al {0}.': 'Définition introuvable dans le {0}.',
+  'Sons': 'Sons', 'Volum': 'Volume', 'Sí': 'Oui', 'Velocitat de la IA': "Vitesse de l'IA", 'Lenta': 'Lente', 'Ràpida': 'Rapide',
+  'Mostrar els punts mentre col·loques': 'Afficher les points pendant le placement',
+  'Versió': 'Version',
+  'Bingo! +50': 'Bingo ! +50',
+  // online
+  'El teu nom': 'Votre nom', 'Crear sala': 'Créer une salle', 'Entrar a una sala': 'Rejoindre une salle', 'Codi de la sala': 'Code de la salle',
+  'Entrar': 'Entrer', 'Escriu el teu nom.': 'Saisissez votre nom.', 'Escriu el codi de 4 lletres.': 'Saisissez le code de 4 lettres.',
+  'Connectant...': 'Connexion...', "No s'ha pogut connectar: {0}": 'Connexion impossible : {0}',
+  'No existeix cap sala amb aquest codi.': "Aucune salle n'a ce code.", 'La sala és plena.': 'La salle est pleine.',
+  'La partida ja ha començat i no hi tens seient.': "La partie a déjà commencé et vous n'y avez pas de place.",
+  'Falta configurar el servidor (adreça de Firebase).': "Le serveur n'est pas configuré (adresse Firebase).",
+  'Les meves partides': 'Mes parties', 'Treure de la llista': 'Retirer de la liste', 'et toca!': 'à vous !', 'torn de {0}': 'au tour de {0}',
+  'a la sala d\'espera': "en salle d'attente", 'acabada': 'terminée', 'no existeix': "n'existe pas",
+  'Sala': 'Salle', 'Passa aquest codi als altres jugadors.': 'Donnez ce code aux autres joueurs.',
+  'Seure aquí': "S'asseoir ici", 'lliure (IA)': 'libre (IA)', 'Seient': 'Place', 'Sortir': 'Sortir',
+  'Començar ({0})': 'Commencer ({0})', 'Esperant que l\'amfitrió comenci...': "En attente du lancement par l'hôte...",
+  'Sortir de la sala': 'Quitter la salle', 'La partida continua: hi pots tornar des de "Les meves partides".': 'La partie continue : vous pourrez y revenir depuis « Mes parties ».',
+  'Esborrar la sala': 'Supprimer la salle', 'Segur? La partida s\'esborrarà per a tothom.': 'Vraiment ? La partie sera supprimée pour tout le monde.',
+  'La sala s\'ha esborrat.': 'La salle a été supprimée.', "D'acord": "D'accord",
+  'Algú ha jugat abans que tu. Torna-ho a mirar.': "Quelqu'un a joué avant vous. Regardez à nouveau.",
+  'Cada jugador tira quan pot: la partida queda guardada a la sala.': 'Chacun joue quand il peut : la partie reste enregistrée dans la salle.',
+  'amfitrió': 'hôte', 'IA': 'IA',
+  'L×2': 'L×2', 'L×3': 'L×3', 'P×2': 'M×2', 'P×3': 'M×3',
+  'Diccionari català': 'Dictionnaire catalan', 'Diccionari castellà': 'Dictionnaire espagnol',
+  "Les llistes de paraules del joc s'han generat a partir d'aquests diccionaris.": 'Les listes de mots du jeu ont été générées à partir de ces dictionnaires.',
+  "No s'ha pogut carregar {0}": 'Impossible de charger {0}'
+}, en: {
+  'Ampliar el tauler': 'Zoom the board', 'Jugades': 'Moves', 'Regles': 'Rules', 'Opcions': 'Options', 'Menú': 'Menu',
+  'Barrejar': 'Shuffle', 'Pista': 'Hint', 'Canviar': 'Swap', 'Passar': 'Pass', 'Recollir les fitxes': 'Recall tiles',
+  'Jugar': 'Play', 'Tu': 'You', 'Bossa': 'Bag', 'fitxes': 'tiles',
+  'Continuar la partida': 'Resume game', 'Partida nova': 'New game', 'Partida online': 'Online game',
+  'Estadístiques': 'Statistics', 'Tornar': 'Back', 'Començar': 'Start', 'Tancar': 'Close', 'Continuar': 'Continue',
+  'Diccionari': 'Dictionary', 'Jugadors': 'Players', 'Nivell de la IA': 'AI level', 'Fàcil': 'Easy', 'Normal': 'Normal', 'Difícil': 'Hard',
+  'Català': 'Catalan', 'Castellà': 'Spanish',
+  'Carregant el diccionari...': 'Loading the dictionary...', "No s'ha pogut carregar el diccionari.": "Couldn't load the dictionary.",
+  'Et toca!': 'Your turn!', 'Torn de {0}': "{0}'s turn", '{0} pensa...': '{0} is thinking...',
+  'Posa fitxes al tauler': 'Place tiles on the board', 'Toca una casella per posar-hi la fitxa': 'Tap a square to place the tile',
+  "Les fitxes han d'anar en una sola fila o columna.": 'Tiles must be in a single row or column.',
+  'No hi pot haver forats entre les fitxes.': 'There can be no gaps between the tiles.',
+  'La primera paraula ha de passar pel centre ★.': 'The first word must cover the centre ★.',
+  'La paraula ha de tocar alguna fitxa del tauler.': 'The word must touch a tile already on the board.',
+  "Les paraules han de tenir almenys 2 lletres.": 'Words must be at least 2 letters long.',
+  'No és vàlida: {0}': 'Not a valid word: {0}', 'No són vàlides: {0}': 'Not valid words: {0}',
+  'Tria la lletra de l\'escarràs': 'Choose the letter for the blank',
+  'Canviar fitxes': 'Swap tiles', 'Tria les fitxes que vols canviar.': 'Choose the tiles you want to swap.',
+  'Ja no es poden canviar fitxes: a la bossa en queden menys de 7.': "You can't swap tiles any more: there are fewer than 7 left in the bag.",
+  'Vols passar el torn?': 'Do you want to pass your turn?', 'Sí, passar': 'Yes, pass', 'No': 'No',
+  'passa': 'passed', 'canvia {0} fitxes': 'swapped {0} tiles', 'canvia 1 fitxa': 'swapped 1 tile',
+  'Fi de la partida': 'Game over', 'Has guanyat!': 'You won!', 'Guanya {0}': '{0} wins', 'Empat': 'Draw',
+  'Fitxes que queden': 'Tiles left', 'Total': 'Total', 'Jugador': 'Player', 'Paraules': 'Words', 'Punts': 'Points',
+  'Tornar al menú': 'Back to the menu', 'Abandonar la partida': 'Abandon the game', 'Segur que vols abandonar la partida?': 'Are you sure you want to abandon the game?',
+  'Encara no hi ha cap jugada.': 'No moves yet.',
+  'Partides jugades': 'Games played', 'Guanyades': 'Won', 'Millor puntuació': 'Best score', 'Millor jugada': 'Best move',
+  'Mitjana de punts': 'Average score', 'Esborrar': 'Clear', 'Esborrar les estadístiques?': 'Clear the statistics?',
+  'Aspecte': 'Appearance', 'So': 'Sound', 'Joc': 'Game', 'Quant a': 'About',
+  'Idioma': 'Language', 'Automàtic': 'Automatic', 'Tapet': 'Table', 'Verd': 'Green', 'Blau': 'Blue', 'Vermell': 'Red', 'Fusta': 'Wood', 'Taula de fusta': 'Wooden table',
+  'Buscant la definició...': 'Looking up the definition...', 'forma de': 'form of', 'Mira-ho a': 'Look it up on',
+  'Definicions de {0} (CC BY-SA).': 'Definitions from {0} (CC BY-SA).', 'Cal connexió a internet per veure la definició.': 'You need an internet connection to see the definition.',
+  'No he trobat la definició al {0}.': "Couldn't find the definition on {0}.",
+  'Sons': 'Sounds', 'Volum': 'Volume', 'Sí': 'Yes', 'Velocitat de la IA': 'AI speed', 'Lenta': 'Slow', 'Ràpida': 'Fast',
+  'Mostrar els punts mentre col·loques': 'Show the points while placing tiles',
+  'Versió': 'Version',
+  'Bingo! +50': 'Bingo! +50',
+  // online
+  'El teu nom': 'Your name', 'Crear sala': 'Create a room', 'Entrar a una sala': 'Join a room', 'Codi de la sala': 'Room code',
+  'Entrar': 'Join', 'Escriu el teu nom.': 'Enter your name.', 'Escriu el codi de 4 lletres.': 'Enter the 4-letter code.',
+  'Connectant...': 'Connecting...', "No s'ha pogut connectar: {0}": "Couldn't connect: {0}",
+  'No existeix cap sala amb aquest codi.': 'There is no room with this code.', 'La sala és plena.': 'The room is full.',
+  'La partida ja ha començat i no hi tens seient.': "The game has already started and you don't have a seat.",
+  'Falta configurar el servidor (adreça de Firebase).': 'The server is not set up (Firebase address).',
+  'Les meves partides': 'My games', 'Treure de la llista': 'Remove from the list', 'et toca!': 'your turn!', 'torn de {0}': "{0}'s turn",
+  'a la sala d\'espera': 'in the waiting room', 'acabada': 'finished', 'no existeix': "doesn't exist",
+  'Sala': 'Room', 'Passa aquest codi als altres jugadors.': 'Give this code to the other players.',
+  'Seure aquí': 'Sit here', 'lliure (IA)': 'free (AI)', 'Seient': 'Seat', 'Sortir': 'Leave',
+  'Començar ({0})': 'Start ({0})', 'Esperant que l\'amfitrió comenci...': 'Waiting for the host to start...',
+  'Sortir de la sala': 'Leave the room', 'La partida continua: hi pots tornar des de "Les meves partides".': 'The game goes on: you can come back to it from "My games".',
+  'Esborrar la sala': 'Delete the room', 'Segur? La partida s\'esborrarà per a tothom.': 'Are you sure? The game will be deleted for everyone.',
+  'La sala s\'ha esborrat.': 'The room has been deleted.', "D'acord": 'OK',
+  'Algú ha jugat abans que tu. Torna-ho a mirar.': 'Someone played before you. Have another look.',
+  'Cada jugador tira quan pot: la partida queda guardada a la sala.': 'Everyone plays whenever they can: the game is kept in the room.',
+  'amfitrió': 'host', 'IA': 'AI',
+  'L×2': 'L×2', 'L×3': 'L×3', 'P×2': 'W×2', 'P×3': 'W×3',
+  'Diccionari català': 'Catalan dictionary', 'Diccionari castellà': 'Spanish dictionary',
+  "Les llistes de paraules del joc s'han generat a partir d'aquests diccionaris.": "The game's word lists were generated from these dictionaries.",
+  "No s'ha pogut carregar {0}": "Couldn't load {0}"
 } };
 let LANG = 'ca';
 function t(k, ...a) { let s = (LANG !== 'ca' && I18N[LANG] && I18N[LANG][k]) || k; a.forEach((v, i) => s = s.split('{' + i + '}').join(v)); return s; }
@@ -308,12 +431,28 @@ const RULES = {
 <p>En castellano CH, LL y RR se forman con dos fichas. La Ñ es una ficha. K y W solo con comodín.</p>
 <h3>Otras jugadas</h3><p>En lugar de jugar puedes <b>cambiar</b> fichas (si en la bolsa quedan 7 o más) o <b>pasar</b>.</p>
 <h3>Final</h3><p>Termina cuando alguien gasta todas las fichas y la bolsa está vacía, o cuando todos pasan o cambian 3 turnos seguidos. A cada uno se le restan los puntos de las fichas que le quedan; quien ha cerrado se los suma.</p>
-<h3>Cómo se juega</h3><p>Toca una ficha del atril y luego una casilla (o arrástrala). Toca una ficha puesta para retirarla. 🔍 amplía el tablero.</p>`
+<h3>Cómo se juega</h3><p>Toca una ficha del atril y luego una casilla (o arrástrala). Toca una ficha puesta para retirarla. 🔍 amplía el tablero.</p>`,
+  fr: `<p>Chaque joueur a 7 lettres. À votre tour, formez un mot sur le plateau avec vos lettres, sur une seule ligne (de gauche à droite) ou une seule colonne (de haut en bas), en touchant les lettres déjà posées. Le premier mot doit passer par le centre ★.</p>
+<p>Le dictionnaire de la partie (catalan ou espagnol) se choisit au début. Tous les nouveaux mots formés (y compris les mots croisés) doivent figurer dans ce dictionnaire. Pluriels, féminins et verbes conjugués sont acceptés ; noms propres, sigles et abréviations ne le sont pas. Les accents ne comptent pas.</p>
+<h3>Points</h3><div class="legend"><span><i style="background:#4fb3a9"></i>L×2 lettre compte double</span><span><i style="background:#2f6ec8"></i>L×3 lettre compte triple</span><span><i style="background:#c94b6a"></i>M×2 mot compte double</span><span><i style="background:#e8762b"></i>M×3 mot compte triple</span></div>
+<p>Chaque lettre a sa valeur. Les cases de couleur ne comptent que le tour où l'on y pose une lettre. Si vous posez vos 7 lettres d'un coup : <b>+50</b>. Les jokers (lettres blanches) remplacent n'importe quelle lettre et valent 0.</p>
+<p>En catalan, <b>L·L</b>, <b>NY</b> et <b>QU</b> sont une seule lettre, et le Ç aussi. En espagnol, CH, LL et RR se forment avec deux lettres ; le Ñ est une lettre ; K et W seulement avec un joker.</p>
+<h3>Autres coups</h3><p>Au lieu de jouer, vous pouvez <b>échanger</b> des lettres (s'il en reste au moins 7 dans le sac) ou <b>passer</b>.</p>
+<h3>Fin</h3><p>La partie se termine quand quelqu'un a posé toutes ses lettres et que le sac est vide, ou quand tout le monde a passé ou échangé 3 tours de suite. Chacun perd les points des lettres qui lui restent ; celui qui a terminé les gagne.</p>
+<h3>Comment jouer</h3><p>Touchez une lettre du chevalet puis une case (ou faites-la glisser). Touchez une lettre posée pour la reprendre. 🔍 agrandit le plateau.</p>`,
+  en: `<p>Each player has 7 tiles. On your turn, make a word on the board with your tiles, in a single row (left to right) or column (top to bottom), touching the tiles already there. The first word must cover the centre ★.</p>
+<p>The game's dictionary (Catalan or Spanish) is chosen when you start. Every new word formed (cross words too) must be in that dictionary. Plurals, feminine forms and conjugated verbs are allowed; proper nouns, acronyms and abbreviations are not. Accents don't matter.</p>
+<h3>Points</h3><div class="legend"><span><i style="background:#4fb3a9"></i>L×2 double letter</span><span><i style="background:#2f6ec8"></i>L×3 triple letter</span><span><i style="background:#c94b6a"></i>W×2 double word</span><span><i style="background:#e8762b"></i>W×3 triple word</span></div>
+<p>Each tile has its own value. Coloured squares only count on the turn a tile is placed on them. If you use all 7 tiles at once: <b>+50</b>. Blanks can be any letter and are worth 0.</p>
+<p>In Catalan, <b>L·L</b>, <b>NY</b> and <b>QU</b> are a single tile, and so is Ç. In Spanish, CH, LL and RR are made with two tiles; Ñ is a tile; K and W only with a blank.</p>
+<h3>Other moves</h3><p>Instead of playing you can <b>swap</b> tiles (if there are 7 or more left in the bag) or <b>pass</b>.</p>
+<h3>End</h3><p>The game ends when someone uses all their tiles and the bag is empty, or when everyone passes or swaps 3 turns in a row. Each player loses the points of the tiles left on their rack; whoever finished gains them.</p>
+<h3>How to play</h3><p>Tap a tile on your rack and then a square (or drag it). Tap a placed tile to take it back. 🔍 zooms the board.</p>`
 };
 
 /* ---------- Opcions ---------- */
 const OPTS = [
-  { k: 'idioma', g: 'Aspecte', l: 'Idioma', d: 'auto', v: [['auto', 'Automàtic'], ['ca', 'Català'], ['es', 'Español']] },
+  { k: 'idioma', g: 'Aspecte', l: 'Idioma', d: 'auto', v: [['auto', 'Automàtic'], ['ca', 'Català'], ['es', 'Español'], ['fr', 'Français'], ['en', 'English']] },
   { k: 'tapet', g: 'Aspecte', l: 'Tapet', d: 'fusta', v: [['fusta', 'Taula de fusta'], ['verd', 'Verd'], ['blau', 'Blau'], ['vermell', 'Vermell']] },
   { k: 'so', g: 'So', l: 'Sons', d: '1', v: [['1', 'Sí'], ['0', 'No']] },
   { k: 'vol', g: 'So', l: 'Volum', d: '70', range: true },
@@ -334,9 +473,14 @@ function setOpt(k, v) {
   if (k === 'tapet') document.body.dataset.tapet = v;
   if (k === 'preview') renderAll();
 }
+// automàtic: ca → ca; es, gl, eu → es; fr → fr; la resta → en
+function autoLang() {
+  const l = (navigator.language || 'ca').slice(0, 2).toLowerCase();
+  return l === 'ca' ? 'ca' : ['es', 'gl', 'eu'].includes(l) ? 'es' : l === 'fr' ? 'fr' : 'en';
+}
 function setLang() {
   const o = opt('idioma');
-  LANG = o === 'auto' ? ((navigator.language || 'ca').slice(0, 2).toLowerCase() === 'es' ? 'es' : 'ca') : o;
+  LANG = o === 'auto' ? autoLang() : (I18N[o] || o === 'ca' ? o : 'ca');
   applyLang();
   renderAll();
   if (!$('#start').classList.contains('off') && SCREEN) SCREEN();
@@ -436,7 +580,7 @@ function renderBoard() {
     let inner = '';
     if (S.board[i] >= 0) inner = tileHtml(S.board[i], S.blank[i], (last.has(i) ? 'last ' : '') + (G.anim && G.anim.has(i) ? 'new' : ''));
     else if (pend.has(i)) { const p = G.pend[pend.get(i)]; inner = tileHtml(p.l, p.b, 'pend' + (hint.has(i) ? ' hint' : '')).replace('<div class="tl', `<div data-pk="${pend.get(i)}" class="tl`); }
-    else inner = i === M.CEN ? '★' : PLAB[pr];
+    else inner = i === M.CEN ? '★' : pr ? t(PLAB[pr]) : '';
     h += `<div class="cell ${pr ? 'p' + pr : ''} ${i === M.CEN ? 'cen' : ''}" data-i="${i}">${inner}</div>`;
   }
   B.innerHTML = h;
@@ -836,9 +980,9 @@ function optHtml() {
   let body = '';
   if (optTab === 'Quant a') {
     body = `<p class="big">Paraules · Xoriguer</p><p style="text-align:center" class="mutd">${t('Versió')} ${APP_VERSION} · ${APP_DATE}</p>
-      <p class="mutd">Diccionari català: <a href="https://github.com/Softcatala/catalan-dict-tools" target="_blank" style="color:var(--gold)">Softcatalà</a> (GPL / LGPL).<br>
-      Diccionario castellano: <a href="https://github.com/LibreOffice/dictionaries/tree/master/es" target="_blank" style="color:var(--gold)">RLA-ES · LibreOffice</a> (GPL / LGPL / MPL).<br>
-      Les llistes de paraules del joc s'han generat a partir d'aquests diccionaris.</p>${xactBoto()}`;
+      <p class="mutd">${t('Diccionari català')}: <a href="https://github.com/Softcatala/catalan-dict-tools" target="_blank" style="color:var(--gold)">Softcatalà</a> (GPL / LGPL).<br>
+      ${t('Diccionari castellà')}: <a href="https://github.com/LibreOffice/dictionaries/tree/master/es" target="_blank" style="color:var(--gold)">RLA-ES · LibreOffice</a> (GPL / LGPL / MPL).<br>
+      ${t("Les llistes de paraules del joc s'han generat a partir d'aquests diccionaris.")}</p>${xactBoto()}`;
   } else {
     body = OPTS.filter(o => o.g === optTab).map(o => {
       if (o.range) return `<div class="opt"><label>${t(o.l)}</label><input type="range" min="0" max="100" value="${opt(o.k)}" oninput="setOpt('${o.k}',this.value)" onchange="snd('tile')"></div>`;
@@ -998,7 +1142,7 @@ function gameOver() {
    - Cada jugador tira quan pot. La jugada es desa amb una transacció sobre game (només si v no ha canviat).
    - Els seients sense persona els juga la IA: ho fa qualsevol jugador que tingui la partida oberta (també amb transacció).
    - localNet: pestanyes del mateix navegador, per provar sense Firebase (index.html?prova). */
-function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('No s\'ha pogut carregar ' + src)); document.head.appendChild(s); }); }
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(t("No s'ha pogut carregar {0}", src))); document.head.appendChild(s); }); }
 function fbNet(db) {
   const r = p => db.ref(p);
   return {
